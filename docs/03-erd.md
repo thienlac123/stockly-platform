@@ -94,6 +94,7 @@ erDiagram
     refresh_tokens {
         uuid id PK
         uuid user_id FK
+        uuid family_id
         string token_hash
         datetime expires_at
         datetime revoked_at
@@ -293,6 +294,7 @@ Mọi quan hệ giữa các bảng nghiệp vụ phải cùng tổ chức (**BR-
 | `inventory_transactions.reason`, `organizations.timezone` | Chưa có rõ | **Thêm mới** | Phục vụ US-INV-03 và US-INV-06 |
 | `warehouse_locations` | Có | Chưa có | Vị trí trong kho để Release 2 |
 | `notifications`, `outbox_events` | Có | Chưa có | Hoãn lại theo Product Brief |
+refresh_tokens.family_id được thêm để thu hồi cả phiên khi phát hiện token bị dùng lại.
 
 ## 8. Bảng dành cho Release 2
 
