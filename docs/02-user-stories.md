@@ -106,6 +106,7 @@ Là người dùng thuộc nhiều tổ chức, tôi muốn chuyển giữa các
 ### US-ORG-03 – Thêm thành viên · P0
 Là Owner hoặc Admin, tôi muốn thêm người khác vào tổ chức, để họ cùng làm việc.
 
+- Release 1 thêm thành viên bằng email của người đã có tài khoản. Hệ quả: người có quyền quản lý thành viên dò được email nào đã đăng ký. Cần thay bằng lời mời qua email ở Release 2
 - Có thể thêm người bằng email (Release 1 không gửi email mời, xem Product Brief).
 - Khi thêm phải chọn vai trò cho thành viên.
 - Admin không gán được vai trò Owner.
@@ -340,7 +341,7 @@ Là Owner hoặc Admin, tôi muốn xem nhật ký các thao tác quan trọng, 
 
 | # | Câu hỏi | Đề xuất tạm |
 |---|---|---|
-| 1 | Warehouse Manager có được tạo và sửa kho không? | Có (theo ma trận trên) |
+| 1 | Warehouse Manager có được tạo và sửa kho không? | Có , đã áp dụng trong seed |
 | 2 | Mật khẩu cần quy tắc độ mạnh nào? | Tối thiểu 8 ký tự; bổ sung sau nếu cần |
 | 3 | Số lần đăng nhập sai tối đa và thời gian khóa? | Chốt ở Phase 02 |
 | 4 | Nhập kho có cần liên kết nhà cung cấp không? | Không, đợi Release 2 |

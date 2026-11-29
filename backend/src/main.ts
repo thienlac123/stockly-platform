@@ -26,6 +26,7 @@ async function bootstrap() {
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Stockly API')
     .setVersion('0.1')
+    .addBearerAuth()
     .build();
   SwaggerModule.setup(
     'docs',

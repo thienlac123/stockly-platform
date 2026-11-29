@@ -79,6 +79,7 @@ erDiagram
     roles {
         uuid id PK
         uuid organization_id FK "null nếu là vai trò hệ thống"
+        string system_key UK "chỉ có ở vai trò hệ thống"
         string name
         string description
     }
@@ -246,6 +247,7 @@ inventory_balances       (tồn hiện tại của mỗi cặp Sản phẩm + Kh
 | `inventory_balances` | `UNIQUE(organization_id, warehouse_id, product_id)` | **BR-013**: mỗi cặp Sản phẩm + Kho chỉ có một dòng tồn |
 | `inventory_transactions` | `UNIQUE(organization_id, transaction_code)` | Mã phiếu không trùng |
 | `idempotency_keys` | `UNIQUE(organization_id, idempotency_key)` | **BR-012**: chặn giao dịch trùng |
+| **BR-030**: (vai trò của membership phải là vai trò hệ thống hoặc cùng tổ chức) được kiểm tra ở tầng service, chưa ép bằng khóa ngoại kép.|
 
 ### Check
 
@@ -282,6 +284,7 @@ Mọi quan hệ giữa các bảng nghiệp vụ phải cùng tổ chức (**BR-
 | Không xóa cứng sản phẩm và kho | **BR-003**: lịch sử giao dịch phải còn nguyên ý nghĩa |
 | `inventory_transactions.reason` | Điều chỉnh tồn bắt buộc có lý do (US-INV-03) |
 | `organizations.timezone` | Lưu UTC nhưng hiển thị theo múi giờ tổ chức (US-INV-06) |
+| `roles.system_key` duy nhất và chỉ có giá trị với vai trò hệ thống, vì PostgreSQL coi NULL là khác nhau nên UNIQUE(organization_id, name) không chặn được trùng vai trò hệ thống. |
 
 ## 7. Khác biệt so với blueprint
 
