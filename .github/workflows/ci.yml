@@ -9,8 +9,22 @@ jobs:
   backend:
     name: backend
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: stockly
+          POSTGRES_PASSWORD: stockly_dev
+          POSTGRES_DB: stockly_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U stockly -d stockly_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
-      DATABASE_URL: postgresql://stockly:stockly_dev@localhost:5432/stockly?schema=public
+      DATABASE_URL: postgresql://stockly:stockly_dev@localhost:5432/stockly_test?schema=public
     defaults:
       run:
         working-directory: backend
@@ -26,6 +40,9 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npx prisma migrate deploy
+      - run: npm run db:seed
+      - run: npm run test:e2e
 
   frontend:
     name: frontend
