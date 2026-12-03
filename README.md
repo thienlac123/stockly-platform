@@ -44,6 +44,29 @@ Yêu cầu: Node.js 22 trở lên, Docker Desktop.
        copy .env.example .env
        npm install
        npm run dev
+       
+## Chạy test
+
+Test đơn vị (nhanh, không cần database):
+
+    cd backend
+    npm test
+
+Test tích hợp (chạy trên PostgreSQL thật, database riêng `stockly_test`):
+
+    docker compose up -d
+    docker compose exec db psql -U stockly -d postgres -c "CREATE DATABASE stockly_test;"
+
+    # PowerShell: áp dụng migration và seed vào database test (một lần)
+    cd backend
+    $env:DATABASE_URL = "postgresql://stockly:stockly_dev@localhost:5432/stockly_test?schema=public"
+    npx prisma migrate deploy
+    npm run db:seed
+    Remove-Item Env:DATABASE_URL
+
+    npm run test:e2e
+
+Test tích hợp tự từ chối chạy nếu tên database không kết thúc bằng `_test`, để không xóa nhầm dữ liệu phát triển.
 
 ## Tài liệu
 
