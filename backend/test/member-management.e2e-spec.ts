@@ -404,6 +404,12 @@ describe('Member management on a real database (US-ORG-04)', () => {
   });
 
   describe('concurrency: an organization never ends up without an owner', () => {
+    // Kết quả của request thứ hai phụ thuộc thời điểm guard chạy:
+    // - guard chạy trước khi request đầu commit: bị chặn bởi luật "owner cuối cùng" (409)
+    // - guard chạy sau: người gọi đã bị hạ quyền hoặc bị gỡ (403 hoặc 404)
+    // Mọi kết quả trên đều an toàn. Điều bắt buộc là: đúng một request thành công
+    // và tổ chức vẫn còn đúng một owner.
+
     it('lets only one of two owners demote the other at the same time', async () => {
       const owner1 = await registerAndLogin(app, 'o1@example.com');
       const orgId = await createOrg(owner1, 'Org');
@@ -416,7 +422,10 @@ describe('Member management on a real database (US-ORG-04)', () => {
         changeRole(orgId, owner2, id1, 'ADMIN'),
       ]);
 
-      expect([r1.status, r2.status].sort()).toEqual([200, 409]);
+      const statuses = [r1.status, r2.status];
+      expect(statuses.filter((s) => s === 200)).toHaveLength(1);
+      const rejected = statuses.find((s) => s !== 200);
+      expect([403, 409]).toContain(rejected);
       expect(await ownerCount(orgId)).toBe(1);
     });
 
@@ -432,7 +441,10 @@ describe('Member management on a real database (US-ORG-04)', () => {
         removeMember(orgId, owner2, id1),
       ]);
 
-      expect([r1.status, r2.status].sort()).toEqual([204, 409]);
+      const statuses = [r1.status, r2.status];
+      expect(statuses.filter((s) => s === 204)).toHaveLength(1);
+      const rejected = statuses.find((s) => s !== 204);
+      expect([404, 409]).toContain(rejected);
       expect(await ownerCount(orgId)).toBe(1);
     });
   });
