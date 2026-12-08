@@ -50,7 +50,11 @@ describe('OrganizationsService', () => {
       expect(prisma.$transaction).toHaveBeenCalledTimes(1);
       expect(tx.organization.create).toHaveBeenCalledWith(
         expect.objectContaining({
-          data: { name: 'Cửa hàng Minh', slug: 'cua-hang-minh', timezone: 'UTC' },
+          data: {
+            name: 'Cửa hàng Minh',
+            slug: 'cua-hang-minh',
+            timezone: 'UTC',
+          },
         }),
       );
       expect(tx.organizationMember.create).toHaveBeenCalledWith({
@@ -68,9 +72,9 @@ describe('OrganizationsService', () => {
 
     it('fails clearly when system roles have not been seeded', async () => {
       prisma.role.findUnique.mockResolvedValue(null);
-      await expect(
-        service.create('u1', { name: 'X' }),
-      ).rejects.toBeInstanceOf(InternalServerErrorException);
+      await expect(service.create('u1', { name: 'X' })).rejects.toBeInstanceOf(
+        InternalServerErrorException,
+      );
       expect(prisma.$transaction).not.toHaveBeenCalled();
     });
 
@@ -96,9 +100,9 @@ describe('OrganizationsService', () => {
 
     it('gives up after five slug conflicts', async () => {
       tx.organization.create.mockRejectedValue(slugConflict());
-      await expect(
-        service.create('u1', { name: 'X' }),
-      ).rejects.toBeInstanceOf(InternalServerErrorException);
+      await expect(service.create('u1', { name: 'X' })).rejects.toBeInstanceOf(
+        InternalServerErrorException,
+      );
       expect(tx.organization.create).toHaveBeenCalledTimes(5);
     });
   });

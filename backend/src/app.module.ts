@@ -11,7 +11,7 @@ import { OrganizationsModule } from './organizations/organizations.module';
     PrismaModule,
     HealthModule,
     AuthModule,
-    OrganizationsModule
+    OrganizationsModule,
   ],
 })
 export class AppModule {}

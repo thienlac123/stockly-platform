@@ -2,7 +2,7 @@
 
 Stockly là nền tảng SaaS quản lý tồn kho và vận hành kho dành cho doanh nghiệp vừa và nhỏ, hỗ trợ nhiều doanh nghiệp dùng chung hệ thống (multi-tenant). Đây là dự án portfolio fullstack, được xây dựng để thực hành thiết kế backend theo hướng thực tế: đa tenant, phân quyền theo vai trò (RBAC) và quản lý tồn kho bằng giao dịch.
 
-> **Trạng thái:** Phase 01 – Dựng khung dự án. Đã có backend, database và frontend chạy được; chưa có tính năng nghiệp vụ.
+> > **Trạng thái:** Phase 02 hoàn tất – đã có đăng ký/đăng nhập, tổ chức, phân quyền theo vai trò, quản lý thành viên và test cách ly dữ liệu giữa các tổ chức. Tiếp theo: Phase 03 (sản phẩm và kho).
 
 ## Công nghệ dự kiến
 
