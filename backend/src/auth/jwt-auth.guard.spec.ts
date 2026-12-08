@@ -34,41 +34,43 @@ describe('JwtAuthGuard', () => {
 
   it('rejects a non-Bearer scheme', async () => {
     await expect(
-      guard.canActivate(contextFor({ headers: { authorization: 'Basic abc' } })),
+      guard.canActivate(
+        contextFor({ headers: { authorization: 'Basic abc' } }),
+      ),
     ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(jwt.verifyAsync).not.toHaveBeenCalled();
   });
 
   it('rejects an invalid or expired token without touching the database', async () => {
     jwt.verifyAsync.mockRejectedValue(new Error('jwt expired'));
-    await expect(guard.canActivate(contextFor(bearer()))).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(
+      guard.canActivate(contextFor(bearer())),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
   });
 
   it('rejects a token without a subject', async () => {
     jwt.verifyAsync.mockResolvedValue({});
-    await expect(guard.canActivate(contextFor(bearer()))).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(
+      guard.canActivate(contextFor(bearer())),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(prisma.user.findUnique).not.toHaveBeenCalled();
   });
 
   it('rejects when the user no longer exists', async () => {
     jwt.verifyAsync.mockResolvedValue({ sub: 'u1' });
     prisma.user.findUnique.mockResolvedValue(null);
-    await expect(guard.canActivate(contextFor(bearer()))).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(
+      guard.canActivate(contextFor(bearer())),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('rejects a disabled user even with a valid token', async () => {
     jwt.verifyAsync.mockResolvedValue({ sub: 'u1' });
     prisma.user.findUnique.mockResolvedValue({ id: 'u1', status: 'DISABLED' });
-    await expect(guard.canActivate(contextFor(bearer()))).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(
+      guard.canActivate(contextFor(bearer())),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('accepts an active user and attaches it to the request', async () => {

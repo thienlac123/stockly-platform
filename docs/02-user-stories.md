@@ -121,7 +121,7 @@ Là Owner hoặc Admin, tôi muốn đổi vai trò hoặc gỡ một thành vi�
 - Gỡ thành viên thì họ mất quyền truy cập tổ chức nhưng lịch sử giao dịch của họ vẫn giữ nguyên.
 - Tổ chức luôn còn ít nhất một Owner; không gỡ hoặc hạ quyền Owner cuối cùng.
 - Mỗi thay đổi vai trò được ghi vào audit log.
-
+- Gỡ thành viên là xóa membership, lịch sử giao dịch sau này trỏ tới người dùng nên không bị mất. Luật 'luôn còn ít nhất một Owner' được bảo vệ bằng khóa dòng tổ chức và có test đồng thời.
 *Tham chiếu: UC-05*
 
 ---
@@ -341,8 +341,8 @@ Là Owner hoặc Admin, tôi muốn xem nhật ký các thao tác quan trọng, 
 
 | # | Câu hỏi | Đề xuất tạm |
 |---|---|---|
-| 1 | Warehouse Manager có được tạo và sửa kho không? | Có , đã áp dụng trong seed |
+| 1 | Warehouse Manager có được tạo và sửa kho không? | Warehouse Manager được tạo và sửa kho: đã áp dụng trong seed. |
 | 2 | Mật khẩu cần quy tắc độ mạnh nào? | Tối thiểu 8 ký tự; bổ sung sau nếu cần |
-| 3 | Số lần đăng nhập sai tối đa và thời gian khóa? | Chốt ở Phase 02 |
+| 3 | Số lần đăng nhập sai tối đa và thời gian khóa? | Release 1 chưa làm US-AUTH-05 (giới hạn đăng nhập sai, dời sang Phase 07) và US-ORG-02 (chuyển tổ chức, làm cùng frontend; backend đã có GET /api/organizations) |
 | 4 | Nhập kho có cần liên kết nhà cung cấp không? | Không, đợi Release 2 |
 | 5 | Có cho phép tồn âm theo cấu hình tổ chức không? | Không trong Release 1 |

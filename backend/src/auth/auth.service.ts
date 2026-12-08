@@ -62,7 +62,7 @@ export class AuthService {
       user: { id: user.id, email: user.email, fullName: user.fullName },
     };
   }
-    refresh(rawToken: string) {
+  refresh(rawToken: string) {
     return this.tokens.rotate(rawToken);
   }
 

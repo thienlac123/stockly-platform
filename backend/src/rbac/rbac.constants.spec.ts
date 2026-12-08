@@ -8,7 +8,9 @@ describe('RBAC definitions', () => {
   const all = Object.values(PERMISSIONS);
 
   it('describes every permission', () => {
-    expect(Object.keys(PERMISSION_DESCRIPTIONS).sort()).toEqual([...all].sort());
+    expect(Object.keys(PERMISSION_DESCRIPTIONS).sort()).toEqual(
+      [...all].sort(),
+    );
   });
 
   it('only grants known permissions, without duplicates', () => {

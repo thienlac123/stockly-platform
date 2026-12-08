@@ -70,7 +70,10 @@ export class AuthController {
         tokens.refreshToken,
         refreshCookieOptions(tokens.refreshExpiresAt),
       );
-      return { accessToken: tokens.accessToken, expiresIn: tokens.accessExpiresIn };
+      return {
+        accessToken: tokens.accessToken,
+        expiresIn: tokens.accessExpiresIn,
+      };
     } catch (error) {
       res.clearCookie(REFRESH_COOKIE, { path: REFRESH_COOKIE_PATH });
       throw error;
@@ -79,10 +82,7 @@ export class AuthController {
 
   @Post('logout')
   @HttpCode(204)
-  async logout(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ) {
+  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
     await this.auth.logout(readRefreshCookie(req));
     res.clearCookie(REFRESH_COOKIE, { path: REFRESH_COOKIE_PATH });
   }

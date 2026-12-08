@@ -60,7 +60,10 @@ describe('MembersService', () => {
 
     it('forbids an admin from assigning the owner role', async () => {
       await expect(
-        service.add(orgAs('ADMIN'), { email: 'c@example.com', roleKey: 'OWNER' }),
+        service.add(orgAs('ADMIN'), {
+          email: 'c@example.com',
+          roleKey: 'OWNER',
+        }),
       ).rejects.toBeInstanceOf(ForbiddenException);
       expect(prisma.role.findUnique).not.toHaveBeenCalled();
       expect(prisma.organizationMember.create).not.toHaveBeenCalled();
@@ -108,7 +111,10 @@ describe('MembersService', () => {
     });
 
     it('returns 404 for a disabled account', async () => {
-      prisma.user.findUnique.mockResolvedValue({ ...target, status: 'DISABLED' });
+      prisma.user.findUnique.mockResolvedValue({
+        ...target,
+        status: 'DISABLED',
+      });
       await expect(
         service.add(orgAs('ADMIN'), {
           email: 'c@example.com',
