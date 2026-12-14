@@ -84,3 +84,13 @@ Ví dụ: `feat(auth): add register endpoint`, `fix(inventory): prevent negative
 - [ ] API mới có trong tài liệu Swagger.
 - [ ] Đã cập nhật tài liệu liên quan nếu thiết kế thay đổi.
 - [ ] Đã merge vào `main` qua Pull Request.
+
+## 7. Quy tắc khi thêm module mới
+
+Mỗi module nghiệp vụ (có dữ liệu theo tổ chức) phải thỏa các điều sau trước khi merge:
+
+- Bảng có `organization_id`, và ràng buộc unique luôn kèm tenant.
+- Controller dùng `JwtAuthGuard` và `OrgAccessGuard`, mỗi endpoint khai báo `@RequirePermissions`.
+- Truy vấn sửa và xóa luôn lọc theo `id` **và** `organizationId` trong cùng một câu lệnh, để ID của tổ chức khác trả 404.
+- Có test tích hợp trên PostgreSQL thật cho: đọc và ghi từ người ngoài tổ chức (404), dùng ID của tổ chức khác qua đường dẫn của tổ chức mình (404), và ma trận quyền theo từng vai trò.
+- Bảng mới được thêm vào `resetDatabase` trong `test/helpers/test-app.ts`, đặt trước `organization`.

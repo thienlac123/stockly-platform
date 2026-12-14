@@ -104,13 +104,14 @@ erDiagram
         uuid id PK
         uuid organization_id FK
         string name
-        string status
+        string name_key
     }
     units {
         uuid id PK
         uuid organization_id FK
         string name
         string abbreviation
+        string name_key
     }
     products {
         uuid id PK
@@ -298,6 +299,7 @@ Mọi quan hệ giữa các bảng nghiệp vụ phải cùng tổ chức (**BR-
 | `warehouse_locations` | Có | Chưa có | Vị trí trong kho để Release 2 |
 | `notifications`, `outbox_events` | Có | Chưa có | Hoãn lại theo Product Brief |
 refresh_tokens.family_id được thêm để thu hồi cả phiên khi phát hiện token bị dùng lại.
+| `categories` và `units` (xóa cứng, không `status`, `name_key`) | Không nêu chi tiết | Xóa cứng, không có `status`; có    `name_key` | `categories` và `units` dùng xóa cứng và không có `status`; khóa ngoại `RESTRICT` từ `products` ngăn xóa mục đang dùng. Cột `name_key` (chữ thường) giúp tên duy nhất không phân biệt hoa thường. |
 
 ## 8. Bảng dành cho Release 2
 

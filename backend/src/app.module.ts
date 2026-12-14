@@ -5,6 +5,7 @@ import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './auth/auth.module';
 import { OrganizationsModule } from './organizations/organizations.module';
+import { CatalogModule } from './catalog/catalog.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
@@ -12,6 +13,7 @@ import { OrganizationsModule } from './organizations/organizations.module';
     HealthModule,
     AuthModule,
     OrganizationsModule,
+    CatalogModule,
   ],
 })
 export class AppModule {}
