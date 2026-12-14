@@ -50,6 +50,8 @@ export async function createTestContext(): Promise<TestContext> {
 // CASCADE sẽ xóa luôn vai trò hệ thống và quyền đã seed.
 export async function resetDatabase(prisma: PrismaService) {
   await prisma.$transaction([
+    prisma.category.deleteMany(),
+    prisma.unit.deleteMany(),
     prisma.organizationMember.deleteMany(),
     prisma.refreshToken.deleteMany(),
     prisma.role.deleteMany({ where: { organizationId: { not: null } } }),
@@ -80,4 +82,32 @@ export async function registerAndLogin(
     .expect(200);
   const body = res.body as { accessToken: string; user: { id: string } };
   return { email, userId: body.user.id, accessToken: body.accessToken };
+}
+export async function createOrg(
+  app: INestApplication,
+  owner: TestUser,
+  name: string,
+): Promise<string> {
+  const res = await request(app.getHttpServer())
+    .post('/api/organizations')
+    .set('Authorization', `Bearer ${owner.accessToken}`)
+    .send({ name })
+    .expect(201);
+  return (res.body as { id: string }).id;
+}
+
+export async function joinOrg(
+  app: INestApplication,
+  orgId: string,
+  owner: TestUser,
+  email: string,
+  roleKey: string,
+): Promise<TestUser> {
+  const user = await registerAndLogin(app, email);
+  await request(app.getHttpServer())
+    .post(`/api/organizations/${orgId}/members`)
+    .set('Authorization', `Bearer ${owner.accessToken}`)
+    .send({ email, roleKey })
+    .expect(201);
+  return user;
 }
